@@ -1,0 +1,34 @@
+{
+  "id": "./student.html",
+  "name": "عليم - الطالب",
+  "short_name": "عليم الطالب",
+  "description": "منصة عليم التعليمية",
+  "start_url": "./student.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#f2f4fa",
+  "theme_color": "#4338ca",
+  "icons": [
+    {
+      "src": "icon-student-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-student-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-student-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

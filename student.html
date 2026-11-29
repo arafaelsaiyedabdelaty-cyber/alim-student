@@ -1,0 +1,450 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#4338ca"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>عليم لايف - الطالب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>:root{--bg:#f2f4fa;--card:#fff;--ink:#0f172a;--mu:#64748b;--ln:#e5e9f3;--p:#4f46e5;--p2:#7c3aed;--pl:#eef0ff;--g:#16a34a;--gl:#e8f7ee;--r:#e11d48;--rl:#fdecef;--o:#f59e0b;--ol:#fff4de;--b:#0ea5e9;--bl:#e5f5fd;--sh:0 1px 2px rgba(15,23,42,.05),0 10px 30px -14px rgba(15,23,42,.18)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.6;-webkit-tap-highlight-color:transparent;min-height:100vh}
+button,input,select,textarea{font-family:inherit;font-size:1rem}
+.hero{background:linear-gradient(135deg,#3730a3 0%,#5b21b6 100%);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 16px) 18px 70px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07);top:-140px;left:-90px}
+.hero:after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.05);bottom:-100px;right:-40px}
+.hero .in{max-width:1000px;margin:auto;position:relative;z-index:1;display:flex;align-items:center;gap:12px}
+.av{width:48px;height:48px;border-radius:15px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-weight:800;font-size:1.25rem;flex:none}
+.hero h1{font-size:1.15rem;font-weight:800;line-height:1.3}.hero small{opacity:.8;font-size:.82rem}
+.sp{flex:1;min-width:0}
+.ghost{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer}
+.hsel{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:12px;padding:8px 12px;font-weight:700;width:auto;margin:0;max-width:46%}
+.hsel option{color:#0f172a}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px 48px}
+.up{margin-top:-46px;position:relative;z-index:2}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:720px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:16px;text-align:right;cursor:pointer;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:132px;position:relative;transition:transform .15s,border-color .15s;color:inherit}
+.tile:active{transform:scale(.97)}.tile:hover{border-color:#c4caf5}
+.ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:1.45rem;margin-bottom:4px}
+.c1{background:#fdecef}.c2{background:#eef0ff}.c3{background:#e5f5fd}.c4{background:#fff4de}.c5{background:#fdeaf6}.c6{background:#e8f7ee}.c7{background:#f1ecff}.c8{background:#e6f7f5}
+.tile b{font-size:1rem;font-weight:800}.tile small{color:var(--mu);font-size:.8rem;line-height:1.35}
+.pill{position:absolute;top:12px;left:12px;font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--rl);color:var(--r);display:flex;align-items:center;gap:5px}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--r);animation:pl 1.2s infinite}
+@keyframes pl{50%{opacity:.25}}
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ln);padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px}
+.bar .in{max-width:1000px;margin:auto;display:flex;align-items:center;gap:10px}
+.back{width:40px;height:40px;border-radius:12px;border:1px solid var(--ln);background:#fff;font-size:1.15rem;cursor:pointer;flex:none}
+.bar h2{font-size:1.05rem;font-weight:800;flex:1}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:18px;box-shadow:var(--sh);margin-top:14px}
+.c h3{font-size:1rem;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.mu{color:var(--mu);font-size:.88rem}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row input,.row select{flex:1;margin:0;min-width:0}
+.i{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--ln)}.i:last-child{border:0;padding-bottom:0}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--ln);border-radius:12px;background:#fff;color:var(--ink);outline:0;margin-top:8px}
+input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 0 4px #4f46e51a}
+input[type=checkbox],input[type=radio]{width:auto;margin:0}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;box-shadow:0 8px 18px -10px #4f46e5;transition:opacity .15s}
+.btn:active{opacity:.85}.btn:disabled{opacity:.5;cursor:default}
+.btn.s{background:#fff;color:var(--ink);border:1.5px solid var(--ln);box-shadow:none}
+.btn.d{background:var(--r);box-shadow:0 8px 18px -10px var(--r)}.btn.ok{background:var(--g);box-shadow:0 8px 18px -10px var(--g)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}.btn.w{width:100%}
+.alert{padding:12px 14px;border-radius:14px;background:var(--ol);color:#92580a;font-weight:600;font-size:.9rem;margin-top:12px}
+.alert.ok{background:var(--gl);color:#146c34}.alert.er{background:var(--rl);color:#a3122f}.alert.in{background:var(--pl);color:#3b32b3}
+.ban{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #f9c3cd;border-radius:20px;padding:14px 16px;box-shadow:var(--sh);margin-bottom:14px}
+.ban .dot{width:12px;height:12px;border-radius:50%;background:var(--r);animation:pl 1.2s infinite;flex:none}
+.stage{position:relative;aspect-ratio:16/9;background:#0b1020;border-radius:20px;overflow:hidden;box-shadow:var(--sh);margin-top:14px}
+.stage video,.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#0b1020}
+.stage .ph{position:absolute;inset:0;display:grid;place-items:center;color:#94a3b8;text-align:center;padding:20px;font-size:.95rem;z-index:1}
+.stage .ph b{color:#fff;display:block;font-size:1.05rem}.stage .ph .em{font-size:2.6rem}
+.ov{position:absolute;top:10px;right:10px;left:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;z-index:3}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(15,23,42,.68);color:#fff;border-radius:99px;padding:4px 11px;font-size:.78rem;font-weight:700;backdrop-filter:blur(6px)}
+.chip.live{background:var(--r)}
+.bars{display:inline-flex;align-items:flex-end;gap:2px;height:16px}.bars i{width:4px;border-radius:2px;background:#cbd5e1}.bars small{margin-inline-start:6px;font-size:.78rem;font-weight:700}
+.l4 i.on,.l3 i.on{background:#22c55e}.l2 i.on{background:#f59e0b}.l1 i.on{background:#ef4444}
+.light .bars i{background:#dfe4ee}
+.grid2{display:grid;gap:0 14px;grid-template-columns:1fr}
+@media(min-width:900px){.grid2{grid-template-columns:1.55fr 1fr;align-items:start}}
+.chat{height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px;margin-bottom:6px}
+.m{max-width:86%;padding:8px 12px;border-radius:14px 14px 14px 4px;background:#f1f3f9;align-self:flex-start;font-size:.92rem;word-break:break-word}
+.m b{display:block;font-size:.72rem;color:var(--mu)}.m small{display:block;font-size:.68rem;color:var(--mu);opacity:.8}
+.m.me{align-self:flex-end;background:var(--pl);border-radius:14px 14px 4px 14px}.m.t{background:var(--ol)}
+.empty{text-align:center;color:var(--mu);padding:26px 10px;font-size:.92rem}.empty .em{font-size:2.2rem;display:block;margin-bottom:6px}
+.who{display:flex;align-items:center;gap:10px;min-width:0}
+.dot2{width:36px;height:36px;border-radius:11px;background:var(--pl);color:var(--p);display:grid;place-items:center;font-weight:800;flex:none}
+.who b{display:block;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--pl);color:var(--p)}
+.tag.g{background:var(--gl);color:var(--g)}.tag.r{background:var(--rl);color:var(--r)}.tag.o{background:var(--ol);color:#b45309}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ctl .btn{flex:1;min-width:104px}
+.sw{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--ln);border-radius:14px;margin-top:12px;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--p)}
+.q{padding:14px 0;border-bottom:1px solid var(--ln)}.q:last-of-type{border:0}
+.q>b{display:block;margin-bottom:8px}
+.opt{display:block;padding:11px 14px;border:1.5px solid var(--ln);border-radius:12px;margin-top:8px;cursor:pointer;transition:.12s}
+.opt.on{border-color:var(--p);background:var(--pl);font-weight:700}.opt input{display:none}
+.prog{height:8px;border-radius:9px;background:var(--ln);overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:linear-gradient(90deg,#4f46e5,#7c3aed);border-radius:9px;transition:width .25s}
+.prog.rd i{background:linear-gradient(90deg,#f43f5e,#e11d48)}.prog.gn i{background:linear-gradient(90deg,#22c55e,#16a34a)}
+.score{width:128px;height:128px;border-radius:50%;margin:8px auto 14px;display:grid;place-items:center;font-size:2rem;font-weight:800;color:var(--p);background:conic-gradient(var(--p) var(--v),#e8ebf6 0)}
+.score span{width:104px;height:104px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.ans{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.ans div{padding:6px 12px;border-radius:10px;font-size:.88rem;font-weight:600}
+.ans .w{background:var(--rl);color:#a3122f}.ans .r{background:var(--gl);color:#146c34}
+.top3{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-radius:20px;padding:20px;text-align:center;margin-top:14px;box-shadow:var(--sh)}
+.top3 .big{font-size:2.6rem;font-weight:800;line-height:1.2}.top3 small{opacity:.85}
+.rk{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px}.rk.me{background:var(--pl)}
+.rk .n{width:34px;text-align:center;font-weight:800;color:var(--mu)}.rk .bd{flex:1;min-width:0}
+.scroll{overflow:auto;margin:0 -4px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{padding:10px 12px;border-bottom:1px solid var(--ln);text-align:center;white-space:nowrap}
+th{background:#f7f8fc;color:var(--mu);font-weight:700;position:sticky;top:0}td:first-child,th:first-child{text-align:right;position:sticky;right:0;background:#fff;font-weight:700}th:first-child{background:#f7f8fc}
+textarea{resize:vertical;line-height:1.6}
+.login{max-width:420px;margin:-44px auto 0;position:relative;z-index:2;padding:0 16px}
+.login .c{text-align:center;padding:24px}.login .lg{font-size:2.4rem;margin-bottom:4px}
+.lbl{font-size:.8rem;font-weight:700;color:var(--mu);margin-top:12px;display:block}
+#rd{margin-top:10px;border-radius:14px;overflow:hidden}
+@media(max-width:480px){.hsel{max-width:42%;font-size:.85rem}}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script><link rel="manifest" href="manifest-student.json"><link rel="apple-touch-icon" href="icon-student-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="عليم لايف"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+(function(){
+  let ev,b;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  function bar(txt,fn){if(standalone||b)return;b=document.createElement('button');b.textContent=txt;
+    b.style.cssText='position:fixed;z-index:60;inset-inline:14px;bottom:calc(env(safe-area-inset-bottom) + 84px);max-width:420px;margin:auto;padding:12px 16px;border:0;border-radius:14px;font:700 .95rem Cairo,sans-serif;color:#fff;background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 12px 30px -10px rgba(79,70,229,.6);cursor:pointer';
+    b.onclick=()=>{fn&&fn();b.remove();b=null};document.body.appendChild(b);setTimeout(()=>b&&b.remove(),20000)}
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;bar('⬇ ثبّت التطبيق على جهازك',()=>ev.prompt())});
+  addEventListener('appinstalled',()=>{b&&b.remove()});
+  if(ios&&!standalone)addEventListener('load',()=>setTimeout(()=>bar('للتثبيت: اضغط زر المشاركة ثم "إضافة إلى الشاشة الرئيسية"'),2500));
+})();
+</script></head><body><div id="root"></div><script>
+/* ===== مساعد الكاميرا والمايك: يفحص السبب الحقيقي ويشرحه بالعربي ===== */
+window.mediaErr=function(e){var n=e&&e.name,m=(e&&e.message)||'';
+ if(m==='INSECURE')return 'المتصفح يمنع الكاميرا والمايك لأن الصفحة ليست على HTTPS. افتح الرابط الذي يبدأ بـ https:// (ارفع الملف على Firebase Hosting أو Netlify أو GitHub Pages). الفتح من ملف على الهاتف أو من http:// لن يعمل.';
+ if(m==='NOAPI')return 'هذا المتصفح لا يدعم الكاميرا/المايك، غالباً لأنك داخل متصفح تطبيق (واتساب/فيسبوك/تيليجرام). افتح الرابط من Chrome (أندرويد) أو Safari (آيفون).';
+ if(m==='IFRAME')return 'الصفحة مفتوحة داخل إطار (iframe/Google Sites/Apps Script) والمتصفح يمنع الصلاحيات هناك. افتح الرابط مباشرةً في تبويب مستقل.';
+ if(n==='NotAllowedError'||n==='SecurityError'||n==='PermissionDeniedError')return 'تم رفض الإذن. اضغط على 🔒 بجوار الرابط ← الأذونات ← اختر «سماح» للكاميرا والميكروفون ثم أعد تحميل الصفحة. وإن لم تظهر: إعدادات الهاتف ← التطبيقات ← Chrome ← الأذونات.';
+ if(n==='NotFoundError'||n==='DevicesNotFoundError')return 'لم يتم العثور على كاميرا أو ميكروفون في الجهاز.';
+ if(n==='NotReadableError'||n==='TrackStartError')return 'الكاميرا/الميكروفون مشغولان بتطبيق آخر. أغلق التطبيقات الأخرى وحاول مجدداً.';
+ return 'تعذر تشغيل الكاميرا/الميكروفون ('+(n||m)+').'};
+window.getMedia=async function(c){
+ if(!window.isSecureContext)throw new Error('INSECURE');
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error(window.top!==window?'IFRAME':'NOAPI');
+ try{return await navigator.mediaDevices.getUserMedia(c)}
+ catch(e){
+  if(e&&e.name==='OverconstrainedError')return await navigator.mediaDevices.getUserMedia({video:!!c.video,audio:!!c.audio});
+  if(e&&e.name==='NotAllowedError'&&window.top!==window)throw new Error('IFRAME');
+  throw e}};
+/* منع قفل الشاشة أثناء البث/المشاهدة على الموبايل */
+window.keepAwake=async function(on){window._wlw=on;try{if(!on){window._wl&&window._wl.release();window._wl=null;return}if('wakeLock' in navigator)window._wl=await navigator.wakeLock.request('screen')}catch(e){}};
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&window._wlw)window.keepAwake(true)});
+</script>
+<script type="text/babel">
+const {useState,useEffect,useRef}=React;
+firebase.initializeApp({apiKey:"",authDomain:"aleem-in-arabic.firebaseapp.com",databaseURL:"https://aleem-in-arabic-default-rtdb.firebaseio.com",projectId:"aleem-in-arabic",appId:""});
+const D=firebase.database();
+/* اختياري: خادم TURN مجاني (metered.ca/tools/openrelay). اتركهما فارغين إن لم تحتجه */
+const TURN_APP='',TURN_KEY='';
+let ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:global.stun.twilio.com:3478']},
+ /* خادم TURN عام مجاني للتجربة فقط (يحل مشكلة شبكات الموبايل). الأفضل استبداله بمفتاحك الخاص من metered.ca */
+ {urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
+async function loadIce(){if(!TURN_APP||!TURN_KEY)return;try{const r=await fetch(`https://${TURN_APP}.metered.live/api/v1/turn/credentials?apiKey=${TURN_KEY}`);const l=await r.json();if(Array.isArray(l))ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},...l]}}catch(e){}}
+const dev=localStorage.dev||(localStorage.dev=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now()));
+const clean=r=>String(r||'').trim().replace(/[.#$\[\]\/\\'"`<>\s]+/g,'_');
+const tm=t=>new Date(t).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+const dt=t=>new Date(t).toLocaleDateString('ar-EG');
+function useVal(path,q){
+  const[v,setV]=useState(null);
+  useEffect(()=>{
+    if(!path){setV(null);return}
+    const r=q?q(D.ref(path)):D.ref(path),f=s=>setV(s.val());
+    r.on('value',f);return()=>r.off('value',f);
+  },[path]);
+  return v;
+}
+const lvl=(rtt,loss,st)=>{if(st!=='connected')return 0;if(rtt==null)rtt=200;return rtt<150&&loss<.02?4:rtt<300&&loss<.05?3:rtt<600&&loss<.12?2:1};
+const SIG=['غير متصل','ضعيف جداً','ضعيف','جيد','ممتاز'];
+function Bars({l,text}){return <span className={'bars l'+l}>{[6,9,12,16].map((h,i)=><i key={i} className={i<l?'on':''} style={{height:h}}/>)}{text&&<small>{SIG[l]}</small>}</span>}
+function Tile({ic,c,t,s,onClick,pill}){return <button className="tile" onClick={onClick}>{pill&&<span className="pill">{pill}</span>}<span className={'ic '+c}>{ic}</span><b>{t}</b><small>{s}</small></button>}
+function Page({t,back,children,right}){return <><div className="bar"><div className="in"><button className="back" onClick={back}>→</button><h2>{t}</h2>{right}</div></div><div className="wrap">{children}</div></>}
+function Empty({ic,t}){return <div className="empty"><span className="em">{ic||'📭'}</span>{t}</div>}
+
+function App(){
+  const[me,setMe]=useState(null),[err,setErr]=useState(''),[code,setCode]=useState(''),[page,setPage]=useState('home');
+  const[joined,setJoined]=useState(false),[ready,setReady]=useState(false),[sig,setSig]=useState(0),[note,setNote]=useState(''),[tk,setTk]=useState('');
+  const[rec,setRec]=useState(null),[msg,setMsg]=useState(''),[em,setEm]=useState(undefined),[emIn,setEmIn]=useState('');
+  const[qk,setQk]=useState(null),[ans,setAns]=useState({}),[es,setEs]=useState({}),[fin,setFin]=useState(null),[open,setOpen]=useState(null);
+  const R=useRef({}).current,vref=useRef(),chRef=useRef();
+  const ses=useVal(me&&'live/sessions/'+me.c),sid=ses&&ses.sid;
+  const chat=useVal(me&&sid&&`live/chat/${me.c}/${sid}`,r=>r.limitToLast(60));
+  const files=useVal(me&&'live/files/'+me.c),lecs=useVal(me&&'live/lectures/'+me.c);
+  const quizzes=useVal(me&&'live/quizzes/'+me.c)||{},results=useVal(me&&'live/results')||{},sidx=useVal(me&&'live/students')||{};
+  const talk=useVal(me&&`live/talk/${me.c}/${me.id}`),hand=useVal(me&&`live/hands/${me.c}/${me.id}`),kk=useVal(me&&sid&&`live/kicked/${me.c}/${sid}/${me.id}`);
+  const raised=!!hand;
+
+  const go=p=>{history.pushState({p},'');setPage(p);scrollTo(0,0)};
+  const back=()=>{if(history.state&&history.state.p)history.back();else setPage('home')};
+  useEffect(()=>{const f=()=>setPage('home');addEventListener('popstate',f);return()=>removeEventListener('popstate',f)},[]);
+
+  /* ===== الدخول: الجهاز الأحدث يطرد الجهاز الأقدم تلقائياً ===== */
+  async function login(raw,e0){
+    if(e0)return setErr(e0);
+    const c=clean(raw);if(!c)return;
+    const st=(await D.ref('live/students/'+c).once('value')).val();
+    if(!st){localStorage.removeItem('code');return setErr('هذا الباركود غير مسجل')}
+    localStorage.code=c;setErr('');setMe({id:c,n:st.n,c:st.c});
+  }
+  async function scan(){
+    /* اطلب الإذن أولاً من داخل الضغطة نفسها ليظهر مربع السماح */
+    try{(await getMedia({video:{facingMode:{ideal:'environment'}}})).getTracks().forEach(t=>t.stop())}
+    catch(e){return setErr(mediaErr(e)+' — أو اكتب الرمز يدوياً.')}
+    try{if(R.sc){await R.sc.stop().catch(()=>{});R.sc.clear()}}catch(e){}
+    const sc=R.sc=new Html5Qrcode('rd');
+    try{await sc.start({facingMode:'environment'},{fps:10,qrbox:220},t=>{sc.stop().then(()=>sc.clear()).catch(()=>{});login(t)})}
+    catch(e){setErr('تعذر تشغيل الماسح، اكتب الرمز يدوياً')}
+  }
+  useEffect(()=>{if(localStorage.code)login(localStorage.code)},[]);
+  useEffect(()=>{
+    if(!me)return;
+    const tok=String(Date.now())+Math.random().toString(36).slice(2,6),ref=D.ref('live/tok/'+me.id);let on=true;
+    const f=s=>{if(s.val()&&s.val()!==tok)out('تم تسجيل دخولك من جهاز آخر، لذلك خرجت من هذا الجهاز.')};
+    ref.set(tok).then(()=>on&&ref.on('value',f));
+    return()=>{on=false;ref.off('value',f)};
+  },[me&&me.id]);
+  useEffect(()=>{if(me&&!ses&&R.pc){leave();setNote('انتهت المحاضرة.')}},[ses]);
+  useEffect(()=>{if(kk&&R.pc){leave();setNote('تم إخراجك من هذه المحاضرة بواسطة المدرس.')}},[kk]);
+  useEffect(()=>{if(chRef.current)chRef.current.scrollTop=1e9},[chat]);
+
+  /* ===== البريد (مرة واحدة) ===== */
+  useEffect(()=>{
+    if(!me){setEm(undefined);return}
+    const c=localStorage['em_'+me.id];if(c)setEm(c);
+    D.ref(`live/emails/${me.c}/${me.id}`).once('value').then(x=>{const v=x.val();if(v){localStorage['em_'+me.id]=v.e;setEm(v.e)}else if(!c)setEm('')}).catch(()=>{if(!c)setEm('')});
+  },[me]);
+  async function saveEm(){
+    const e=emIn.trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))return alert('اكتب بريداً إلكترونياً صحيحاً');
+    await D.ref(`live/emails/${me.c}/${me.id}`).set({n:me.n,e,t:Date.now()});
+    localStorage['em_'+me.id]=e;setEm(e);setEmIn('');alert('تم حفظ البريد ✓');
+  }
+
+  /* ===== الميكروفون: يُجهَّز عند رفع اليد ويُفتح فقط عند سماح المدرس ===== */
+  function stopMic(){
+    if(R.mic){R.mic.getTracks().forEach(x=>x.stop());R.mic=null}
+    try{const t=R.pc&&R.pc.getTransceivers().find(x=>x.receiver.track.kind==='audio');t&&t.sender.replaceTrack(null).catch(()=>{})}catch(e){}
+  }
+  useEffect(()=>{R.talkOn=!!talk;if(R.mic)R.mic.getAudioTracks().forEach(t=>t.enabled=!!talk);setTk(talk?'🎤 الميكروفون مفتوح لك، تحدّث الآن':'')},[talk]);
+  useEffect(()=>{if(!raised)stopMic()},[raised]);
+  async function toggleHand(){
+    if(!R.pc)return alert('انضم للمحاضرة أولاً');
+    const r=D.ref(`live/hands/${me.c}/${me.id}`);
+    if(raised){r.remove();return}
+    let m;
+    try{m=await getMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
+    catch(e){alert(mediaErr(e));return}
+    m.getAudioTracks()[0].enabled=!!R.talkOn;R.mic=m;
+    const t=R.pc&&R.pc.getTransceivers().find(x=>x.receiver.track.kind==='audio');if(t)await t.sender.replaceTrack(m.getAudioTracks()[0]);
+    r.set({n:me.n});r.onDisconnect().remove();
+  }
+
+  /* ===== الانضمام للبث + قياس قوة الاتصال ===== */
+  function attach(){if(vref.current&&R.vs){vref.current.srcObject=R.vs;vref.current.play&&vref.current.play().catch(()=>{})}}
+  useEffect(()=>{attach()},[page,joined]);
+  function fs(){const v=vref.current;if(!v)return;const f=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;f&&f.call(v)}
+  async function join(){
+    if(kk)return;
+    await loadIce();
+    const base=D.ref(`live/rtc/${me.c}/${me.id}`);await base.remove();
+    const pc=R.pc=new RTCPeerConnection(ICE);setJoined(true);setNote('');keepAwake(true);
+    pc.ontrack=e=>{ // الصوت في عنصر مستقل يبقى شغالاً حتى لو انتقل الطالب لصفحة أخرى
+      if(e.track.kind==='audio'){const a=R.au=R.au||new Audio();a.autoplay=true;a.srcObject=new MediaStream([e.track]);a.play().catch(()=>addEventListener('pointerdown',()=>a.play().catch(()=>{}),{once:true}))}
+      else{R.vs=new MediaStream([e.track]);attach()}};
+    pc.onconnectionstatechange=()=>{clearTimeout(R.rt);const st=pc.connectionState;
+      if(st==='failed'||st==='disconnected')R.rt=setTimeout(async()=>{if(R.pc===pc){leave();await join()}},st==='failed'?1500:8000)};
+    pc.onicecandidate=e=>e.candidate&&base.child('sc').push(e.candidate.toJSON());
+    const add=c=>pc.remoteDescription?pc.addIceCandidate(c).catch(()=>{}):setTimeout(()=>add(c),300);
+    base.child('tc').on('child_added',s=>add(s.val()));
+    base.child('offer').on('value',async s=>{
+      const o=s.val();if(!o||pc.remoteDescription)return;
+      await pc.setRemoteDescription(o);
+      pc.getTransceivers().forEach(x=>{if(x.receiver.track.kind==='audio')x.direction='sendrecv'});
+      await pc.setLocalDescription(await pc.createAnswer());
+      base.child('answer').set({type:pc.localDescription.type,sdp:pc.localDescription.sdp});setReady(true);
+    });
+    await D.ref(`live/join/${me.c}/${me.id}`).set(Date.now());
+  }
+  function leave(){
+    if(!R.pc||!me)return;
+    const b=D.ref(`live/rtc/${me.c}/${me.id}`);b.child('offer').off();b.child('tc').off();
+    R.pc.close();R.pc=null;stopMic();keepAwake(false);setJoined(false);setReady(false);setTk('');setSig(0);
+    D.ref(`live/hands/${me.c}/${me.id}`).remove();D.ref(`live/join/${me.c}/${me.id}`).remove();
+    if(R.au)R.au.srcObject=null;R.vs=null;if(vref.current)vref.current.srcObject=null;
+  }
+  useEffect(()=>{
+    if(!joined){setSig(0);return}
+    let prev=null;
+    const iv=setInterval(async()=>{
+      const pc=R.pc;if(!pc)return;
+      try{const st=await pc.getStats();let rtt=null,lost=0,recv=0;
+        st.forEach(r=>{
+          if(r.type==='candidate-pair'&&r.nominated&&r.state==='succeeded'&&r.currentRoundTripTime!=null)rtt=r.currentRoundTripTime*1000;
+          if(r.type==='inbound-rtp'&&r.kind==='video'){lost=r.packetsLost||0;recv=r.packetsReceived||0}});
+        let lr=0;if(prev){const dl=lost-prev.l,dr=recv-prev.r;lr=dl+dr>0?Math.max(0,dl)/(dl+dr):0}prev={l:lost,r:recv};
+        setSig(lvl(rtt,lr,pc.connectionState));
+      }catch(e){}
+    },2500);
+    return()=>clearInterval(iv);
+  },[joined]);
+  function out(m){leave();localStorage.removeItem('code');setMe(null);setPage('home');setErr(m||'')}
+  function say(){
+    const m=msg.trim();if(!m||!ses||Date.now()-(R.last||0)<1500)return;R.last=Date.now();
+    D.ref(`live/chat/${me.c}/${sid}`).push({n:me.n,id:me.id,m:m.slice(0,300),t:Date.now()});setMsg('');
+  }
+
+  /* ===== الاختبارات ===== */
+  async function sendQ(){
+    const q=quizzes[qk],ess=q.essays||[];let s=0;
+    for(let i=0;i<q.qs.length;i++){if(ans[i]==null)return alert('أجب عن كل الأسئلة أولاً');if(ans[i]===q.qs[i].a)s++}
+    for(let i=0;i<ess.length;i++){if(!(es[i]||'').trim())return alert('اكتب إجابة كل الأسئلة المقالية')}
+    if(!confirm('إرسال الإجابات؟ لا يمكن إعادة الاختبار.'))return;
+    const e=ess.map((_,i)=>es[i].trim().slice(0,2000));
+    const r=await D.ref(`live/results/${qk}/${me.id}`).transaction(v=>v||{s,n:q.qs.length,t:Date.now(),a:q.qs.map((_,i)=>ans[i]),...(e.length?{e}:{})});
+    setFin(r.snapshot.val());
+  }
+
+  /* ===================== الواجهة ===================== */
+  if(!me)return(<>
+    <div className="hero" style={{paddingBottom:90}}><div className="in"><div className="av"><img src="logo.png" alt="عليم" style={{width:'100%',height:'100%',objectFit:'cover',borderRadius:'inherit'}}/></div><div className="sp"><h1>عليم لايف</h1><small>أ/ عبد الرحمن الحصاوي · منصة المحاضرات المباشرة</small></div></div></div>
+    <div className="login"><div className="c"><div className="lg">👋</div><h3 style={{justifyContent:'center',fontSize:'1.2rem'}}>تسجيل دخول الطالب</h3>
+      <p className="mu">امسح الباركود الخاص بك أو اكتب رمزه.</p>
+      <button className="btn w" style={{marginTop:14}} onClick={scan}>📷 مسح الباركود بالكاميرا</button><div id="rd"></div>
+      <input type="text" placeholder="أو اكتب رمز الباركود" value={code} onChange={e=>setCode(e.target.value)} onKeyDown={e=>e.key==='Enter'&&login(code)} style={{textAlign:'center'}}/>
+      <button className="btn s w" style={{marginTop:10}} onClick={()=>login(code)}>دخول</button>
+      {err&&<div className="alert er">{err}</div>}</div></div></>);
+
+  const L=Object.values(lecs||{}).sort((a,b)=>b.t-a.t),F=Object.values(files||{});
+  const qkeys=Object.keys(quizzes).sort((a,b)=>quizzes[b].t-quizzes[a].t);
+  const done=k=>results[k]&&results[k][me.id];
+  const wrongs=k=>{const r=done(k),q=quizzes[k];if(!r||!r.a)return null;return q.qs.map((x,i)=>({x,i,g:r.a[i]})).filter(z=>z.g!==z.x.a)};
+  const totalWrong=qkeys.reduce((n,k)=>n+(wrongs(k)||[]).length,0);
+  const pending=qkeys.filter(k=>!done(k)).length;
+  const ranks=Object.keys(sidx).filter(k=>sidx[k].c===me.c).map(id=>{
+    let s=0,n=0,dn=0;qkeys.forEach(k=>{const r=results[k]&&results[k][id];n+=r?r.n:quizzes[k].qs.length;if(r){s+=r.s;dn++}});
+    return{id,name:sidx[id].n,pct:n?Math.round(100*s/n):0,dn}}).sort((a,b)=>b.pct-a.pct||b.dn-a.dn||a.name.localeCompare(b.name));
+  const myRank=ranks.findIndex(r=>r.id===me.id)+1;
+  const mailBox=first=><div className="c"><h3>✉️ بريدك الإلكتروني</h3>
+    <p className="mu">{first?'لمشاهدة المحاضرات المسجلة نحتاج بريد جوجل (Gmail) الذي ستشاهد به. يُطلب منك مرة واحدة فقط.':'يُستخدم هذا البريد لإضافتك إلى المحاضرات المسجلة.'}</p>
+    {em&&!first&&<div className="alert ok">البريد الحالي: <span dir="ltr">{em}</span></div>}
+    <input type="email" dir="ltr" placeholder="name@gmail.com" value={emIn} onChange={e=>setEmIn(e.target.value)} onKeyDown={e=>e.key==='Enter'&&saveEm()}/>
+    <button className="btn w" style={{marginTop:12}} onClick={saveEm}>{first?'حفظ والدخول':'حفظ البريد'}</button></div>;
+
+  /* ---------- الرئيسية ---------- */
+  if(page==='home')return(<>
+    <div className="hero"><div className="in"><div className="av">{me.n.trim()[0]}</div><div className="sp"><h1>أهلاً، {me.n}</h1><small>عليم لايف · بوابة الطالب</small></div><button className="ghost" onClick={()=>out()}>خروج</button></div></div>
+    <div className="wrap up">
+      {ses&&<div className="ban"><span className="dot"/><div className="sp"><b>محاضرة مباشرة الآن</b><div className="mu">{ses.title}</div></div><button className="btn sm" onClick={()=>go('live')}>انضم</button></div>}
+      <div className="tiles">
+        <Tile ic="📡" c="c1" t="المحاضرة المباشرة" s={ses?ses.title:'لا توجد محاضرة الآن'} pill={ses&&'مباشر'} onClick={()=>go('live')}/>
+        <Tile ic="🎞" c="c2" t="المحاضرات المسجلة" s={L.length+' محاضرة'} onClick={()=>go('rec')}/>
+        <Tile ic="📁" c="c3" t="الملفات" s={F.length+' ملف'} onClick={()=>go('files')}/>
+        <Tile ic="📝" c="c4" t="الاختبارات" s={pending?pending+' اختبار متاح':'لا يوجد اختبار جديد'} onClick={()=>go('quiz')}/>
+        <Tile ic="🎯" c="c5" t="أخطائي" s={totalWrong?totalWrong+' سؤال للمراجعة':'لا أخطاء 👏'} onClick={()=>go('errors')}/>
+        <Tile ic="🏆" c="c6" t="الترتيب والدرجات" s={myRank?'ترتيبك '+myRank+' من '+ranks.length:'درجات الصف'} onClick={()=>go('rank')}/>
+        <Tile ic="✉️" c="c7" t="بريدي الإلكتروني" s={em?em:'لم يُضف بعد'} onClick={()=>go('mail')}/>
+      </div></div></>);
+
+  /* ---------- المحاضرة المباشرة ---------- */
+  if(page==='live')return(
+    <Page t="المحاضرة المباشرة" back={back} right={ses&&<span className="tag r">● مباشر</span>}>
+      <div className="stage">
+        <video ref={vref} autoPlay muted playsInline disablePictureInPicture/>
+        {!joined&&<div className="ph"><div>{ses?<><span className="em">📡</span><b>{ses.title}</b>المحاضرة جارية الآن، اضغط انضم للمشاهدة</>:<><span className="em">🎓</span>{note||'لا توجد محاضرة الآن'}</>}</div></div>}
+        {joined&&<div className="ov"><span className="chip live">● مباشر</span><span className="chip"><Bars l={sig} text/></span></div>}
+      </div>
+      <div className="ctl">
+        {ses&&!joined&&!kk&&<button className="btn" onClick={join}>▶ انضم للمحاضرة</button>}
+        {joined&&<><button className={'btn '+(raised?'ok':'s')} onClick={toggleHand}>{raised?'🔽 أنزل يدك':'✋ ارفع يدك'}</button><button className="btn s" onClick={fs}>⛶ ملء الشاشة</button><button className="btn d" onClick={leave}>مغادرة</button></>}
+      </div>
+      {kk&&<div className="alert er">تم إخراجك من هذه المحاضرة بواسطة المدرس.</div>}
+      {tk&&<div className="alert ok">{tk}</div>}
+      {joined&&sig===1&&<div className="alert">اتصالك ضعيف، جرّب الاقتراب من الراوتر أو تغيير الشبكة.</div>}
+      {ses&&<div className="c"><h3>💬 دردشة المحاضرة</h3>
+        <div className="chat" ref={chRef}>{chat?Object.values(chat).map((x,i)=><div key={i} className={'m '+(x.id==='T'?'t':x.id===me.id?'me':'')}><b>{x.n}</b>{x.m}<small>{tm(x.t)}</small></div>):<Empty ic="👋" t="اكتب سؤالك للمدرس"/>}</div>
+        <div className="row"><input type="text" placeholder="اكتب سؤالك للمدرس" value={msg} onChange={e=>setMsg(e.target.value)} onKeyDown={e=>e.key==='Enter'&&say()}/><button className="btn" onClick={say}>إرسال</button></div></div>}
+    </Page>);
+
+  /* ---------- المسجلة ---------- */
+  if(page==='rec')return(
+    <Page t="المحاضرات المسجلة" back={back}>
+      {em===undefined?<div className="c mu">جارٍ التحميل...</div>:!em?mailBox(true):<>
+        {rec&&<div className="c"><div className="stage" style={{marginTop:0}}>
+          {rec.yt?<iframe title="rec" referrerPolicy="strict-origin-when-cross-origin" src={`https://www.youtube.com/embed/${rec.yt}?rel=0&modestbranding=1&playsinline=1&autoplay=1`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>
+          :<video src={rec.url} autoPlay playsInline controls controlsList="nodownload noremoteplayback"/>}</div>
+          <div className="row" style={{marginTop:12}}><b className="sp">{rec.title}</b><button className="btn s sm" onClick={()=>setRec(null)}>إغلاق</button></div></div>}
+        <div className="c"><h3>🎞 المحاضرات ({L.length})</h3>
+          {L.map((x,i)=><div className="i" key={i}><div className="sp"><b>{x.title}</b><div className="mu">{dt(x.t)}</div></div><button className="btn sm" onClick={()=>{setRec(x);scrollTo(0,0)}}>▶ تشغيل</button></div>)}
+          {!L.length&&<Empty ic="🎞" t="لا توجد محاضرات مسجلة بعد"/>}</div></>}
+    </Page>);
+
+  /* ---------- الملفات ---------- */
+  if(page==='files')return(
+    <Page t="الملفات" back={back}><div className="c"><h3>📁 ملفات الصف ({F.length})</h3>
+      {F.map((x,i)=><div className="i" key={i}><div className="who"><span className="dot2">{x.type.startsWith('image')?'🖼':x.type.startsWith('video')?'🎞':'📄'}</span><b>{x.name}</b></div><a className="btn sm" style={{textDecoration:'none'}} href={x.url} target="_blank" rel="noopener">فتح</a></div>)}
+      {!F.length&&<Empty ic="📁" t="لا توجد ملفات"/>}</div></Page>);
+
+  /* ---------- الاختبارات ---------- */
+  if(page==='quiz'){
+    const Q=quizzes[qk];
+    if(Q&&fin){const pct=Math.round(100*fin.s/fin.n);return(
+      <Page t="نتيجة الاختبار" back={()=>{setQk(null);setFin(null)}}><div className="c" style={{textAlign:'center'}}>
+        <div className="score" style={{'--v':pct+'%'}}><span>{pct}%</span></div>
+        <h3 style={{justifyContent:'center'}}>{Q.title}</h3><p className="mu">درجتك: {fin.s} من {fin.n}</p>{fin.e&&!fin.eg&&<p className="mu">⏳ الأسئلة المقالية سيصححها المدرس وتُضاف إلى درجتك</p>}
+        <div className="alert in">{pct>=85?'ممتاز! 🎉':pct>=60?'جيد، راجع أخطاءك لتتحسن 👍':'راجع أخطاءك جيداً وحاول مجدداً في الاختبار القادم 💪'}</div>
+        <div className="ctl"><button className="btn" onClick={()=>{setOpen(qk);setQk(null);setFin(null);go('errors')}}>🎯 عرض أخطائي</button><button className="btn s" onClick={()=>{setQk(null);setFin(null)}}>رجوع للاختبارات</button></div></div></Page>)}
+    if(Q)return(
+      <Page t={Q.title} back={()=>setQk(null)}><div className="c"><div className="row"><b className="sp">تقدمك</b><span className="mu">{Object.keys(ans).length} / {Q.qs.length}</span></div>
+        <div className="prog"><i style={{width:100*Object.keys(ans).length/Q.qs.length+'%'}}/></div>
+        {Q.qs.map((x,i)=><div className="q" key={i}><b>{i+1}. {x.q}</b>{x.o.map((o,j)=><label key={j} className={'opt'+(ans[i]===j?' on':'')}><input type="radio" name={'q'+i} checked={ans[i]===j} onChange={()=>setAns({...ans,[i]:j})}/>{o}</label>)}</div>)}
+        {(Q.essays||[]).map((x,i)=><div className="q" key={'e'+i}><b>{Q.qs.length+i+1}. {x.q} <span className="tag o">مقالي</span></b><textarea rows="4" placeholder="اكتب إجابتك هنا" value={es[i]||''} onChange={e=>setEs({...es,[i]:e.target.value})}/></div>)}
+        <button className="btn w" style={{marginTop:14}} onClick={sendQ}>إرسال الإجابات</button></div></Page>);
+    return(
+      <Page t="الاختبارات" back={back}><div className="c"><h3>📝 اختبارات الصف</h3>
+        {qkeys.map(k=>{const r=done(k);return <div className="i" key={k}><div className="sp"><b>{quizzes[k].title}</b><div className="mu">{quizzes[k].qs.length+(quizzes[k].essays||[]).length} أسئلة{(quizzes[k].essays||[]).length>0&&' (منها مقالي)'}</div></div>
+          {r?<div className="row"><span className="tag g">{r.s} / {r.n}</span><button className="btn s sm" onClick={()=>{setOpen(k);go('errors')}}>الأخطاء</button></div>
+          :<button className="btn sm" onClick={()=>{setQk(k);setAns({});setEs({});setFin(null);scrollTo(0,0)}}>ابدأ</button>}</div>})}
+        {!qkeys.length&&<Empty ic="📝" t="لا توجد اختبارات"/>}</div></Page>);
+  }
+
+  /* ---------- أخطائي ---------- */
+  if(page==='errors'){
+    const dk=qkeys.filter(k=>done(k));
+    return(
+      <Page t="أخطائي" back={back}>
+        <div className="top3"><small>إجمالي الأسئلة التي أخطأت فيها</small><div className="big">{totalWrong}</div><small>من {dk.length} اختبار تم حلّه</small></div>
+        {dk.map(k=>{const w=wrongs(k),r=done(k),isOpen=open===k;return <div className="c" key={k}>
+          <div className="row" onClick={()=>setOpen(isOpen?null:k)} style={{cursor:'pointer'}}><div className="sp"><b>{quizzes[k].title}</b><div className="mu">درجتك {r.s} من {r.n}</div></div>
+            {w?<span className={'tag '+(w.length?'r':'g')}>{w.length?w.length+' أخطاء':'بلا أخطاء'}</span>:<span className="tag o">لا تفاصيل</span>}<span>{isOpen?'▲':'▼'}</span></div>
+          {isOpen&&(w===null?<div className="alert">تفاصيل الإجابات غير متاحة لهذا الاختبار.</div>
+            :!w.length?<div className="alert ok">🎉 أحسنت! أجبت عن كل الأسئلة صح.</div>
+            :w.map(({x,i,g})=><div className="q" key={i}><b>{i+1}. {x.q}</b><div className="ans"><div className="w">✗ إجابتك: {g==null?'—':x.o[g]}</div><div className="r">✓ الصحيحة: {x.o[x.a]}</div></div></div>))}</div>})}
+        {!dk.length&&<div className="c"><Empty ic="🎯" t="لم تحلّ أي اختبار بعد. أخطاؤك ستظهر هنا."/></div>}
+      </Page>);
+  }
+
+  /* ---------- الترتيب ---------- */
+  if(page==='rank'){
+    const me2=ranks.find(r=>r.id===me.id);
+    return(
+      <Page t="الترتيب والدرجات" back={back}>
+        <div className="top3"><small>ترتيبك في الصف</small><div className="big">{myRank?'#'+myRank:'—'}</div><small>من {ranks.length} طالب · متوسطك {me2?me2.pct:0}%</small></div>
+        <div className="c"><h3>🏆 لوحة الصف</h3>
+          {ranks.map((r,i)=><div className={'rk'+(r.id===me.id?' me':'')} key={r.id}>
+            <div className="n">{['🥇','🥈','🥉'][i]||i+1}</div>
+            <div className="bd"><div className="row" style={{justifyContent:'space-between'}}><b>{r.name}{r.id===me.id&&' (أنت)'}</b><b>{r.pct}%</b></div>
+              <div className={'prog '+(r.pct>=60?'gn':'rd')}><i style={{width:r.pct+'%'}}/></div><div className="mu">حلّ {r.dn} من {qkeys.length} اختبار</div></div></div>)}
+          {!ranks.length&&<Empty ic="🏆" t="لا توجد بيانات بعد"/>}</div>
+      </Page>);
+  }
+
+  /* ---------- البريد ---------- */
+  return(<Page t="بريدي الإلكتروني" back={back}>{mailBox(!em)}</Page>);
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+
+</script></body></html>

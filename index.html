@@ -185,8 +185,17 @@ function App(){
   /* ===== الدخول: الجهاز الأحدث يطرد الجهاز الأقدم تلقائياً ===== */
   async function login(raw,e0){
     if(e0)return setErr(e0);
-    const c=clean(raw);if(!c)return;
-    const st=(await D.ref('live/students/'+c).once('value')).val();
+    let c=clean(raw);if(!c)return;
+    let st;
+    try{
+      st=(await D.ref('live/students/'+c).once('value')).val();
+      if(!st){
+        /* مطابقة مرنة: أرقام عربية/فارسية وحالة الحروف */
+        const nz=x=>clean(String(x==null?'':x).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).toLowerCase();
+        const all=(await D.ref('live/students').once('value')).val()||{},w=nz(raw),k=Object.keys(all).find(x=>nz(x)===w);
+        if(k){c=k;st=all[k]}
+      }
+    }catch(e){return setErr('تعذر الاتصال بالسيرفر، تأكد من الإنترنت وحاول مرة أخرى')}
     if(!st){localStorage.removeItem('code');return setErr('هذا الباركود غير مسجل')}
     localStorage.code=c;setErr('');setMe({id:c,n:st.n,c:st.c});
   }
